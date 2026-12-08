@@ -80,7 +80,7 @@ bool Board::move(Direction direction)
         // TODO: extractLine → compressLine → 比较是否不同 → writeBackLine
         std::array<int, kSize> line = extractLine(direction, lineIndex);
         std::array<int, kSize> compressed = compressLine(line);
-        if(line != compressed)
+        if (line != compressed)
         {
             changed = true;
         }
@@ -106,9 +106,9 @@ std::array<int, Board::kSize> Board::compressLine(const std::array<int, kSize> &
 
     int writePos = 0;
     // 第一趟 TODO：遍历 line，遇到非零就写进 result[writePos]，writePos++
-    for(int element:line)
+    for (int element : line)
     {
-        if(element != 0)
+        if (element != 0)
         {
             result[writePos++] = element;
         }
@@ -116,10 +116,10 @@ std::array<int, Board::kSize> Board::compressLine(const std::array<int, kSize> &
     // 第二趟 TODO：遍历 result，相邻相等合并（注意跳过下一格）
     for (int position = 0; position < kSize; ++position)
     {
-        if(position + 1 < kSize && result[position] != 0 && result[position] == result[position + 1])
+        if (position + 1 < kSize && result[position] != 0 && result[position] == result[position + 1])
         {
             result[position] *= 2;
-            for (int replace = position + 1; replace + 1< kSize; ++replace)
+            for (int replace = position + 1; replace + 1 < kSize; ++replace)
             {
                 result[replace] = result[replace + 1];
             }
@@ -131,7 +131,7 @@ std::array<int, Board::kSize> Board::compressLine(const std::array<int, kSize> &
 
 std::array<int, Board::kSize> Board::extractLine(Direction direction, int lineIndex) const
 {
-    std::array<int, kSize> line{};// {}:初始化为0
+    std::array<int, kSize> line{}; // {}:初始化为0
 
     switch (direction)
     {
@@ -156,7 +156,7 @@ std::array<int, Board::kSize> Board::extractLine(Direction direction, int lineIn
     case Direction::kDown:
         for (int position = 0; position < kSize; ++position)
         {
-            line[position] = cells_[kSize - position -1][lineIndex];
+            line[position] = cells_[kSize - position - 1][lineIndex];
         }
         return line;
     default:
@@ -196,5 +196,21 @@ void Board::writeBackLine(Direction direction, int lineIndex, const std::array<i
     default:
         break;
     }
-    return ;
+    return;
+}
+
+bool Board::canMove() const
+{
+    // TODO: 遍历 cells_ —— 有 0 返回 true；有「右/下相邻相等」返回 true；否则 false
+    for (int row = 0; row < kSize; ++row)
+    {
+        for (int col = 0; col < kSize; ++col)
+        {
+            if ((row > 0 && cells_[row][col] == cells_[row - 1][col]) || (col > 0 && cells_[row][col] == cells_[row][col - 1]) || cells_[row][col] == 0)
+            {
+                return true;
+            }
+        }
+    }
+    return false; 
 }

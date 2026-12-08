@@ -21,8 +21,10 @@ public:
     void print() const;
     bool spawnRandomTile();
     bool move(Direction direction);
+    bool canMove() const; // 是否还有空格或相邻可合并的格子
     // for tesing
     bool SetCellAt(int row, int col, int value);
+    
 
 private:
     static constexpr int kSize = 4;
