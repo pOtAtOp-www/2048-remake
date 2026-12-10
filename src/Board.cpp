@@ -214,3 +214,16 @@ bool Board::canMove() const
     }
     return false; 
 }
+
+int Board::score() const
+{
+    int scoreSum = 0;
+    for (int row = 0; row < kSize; ++row)
+    {
+        for (int col = 0; col < kSize; ++col)
+        {
+            scoreSum += cells_[row][col];
+        }
+    }
+    return scoreSum;
+}

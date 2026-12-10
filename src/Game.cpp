@@ -74,4 +74,5 @@ void Game::printBoard() const
 {
     board_.print();
     std::cout << "w/a/s/d 移动，q 退出\n";
+    std::cout << "当前积分：" << board_.score() << "\n";
 }

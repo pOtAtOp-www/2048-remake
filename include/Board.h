@@ -24,7 +24,7 @@ public:
     bool canMove() const; // 是否还有空格或相邻可合并的格子
     // for tesing
     bool SetCellAt(int row, int col, int value);
-    
+    int score() const;
 
 private:
     static constexpr int kSize = 4;
